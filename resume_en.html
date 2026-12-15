@@ -56,6 +56,29 @@
 
 <h2>PROJECTS</h2>
 <div class="item">
+  <div class="row"><span>Clueless — Clothing Photo Analysis &amp; Outfit Recommendation · Team of 7, ML role</span><i>Nov – Dec 2026</i></div>
+  <div class="sub"><span><a href="https://github.com/Hosoin/Clueless" style="color:inherit;text-decoration:none">github.com/Hosoin/Clueless</a> · SeSAC Microsoft AI School team project</span><span>PyTorch, FashionCLIP, FastAPI, Docker, Azure VM</span></div>
+  <ul>
+    <li>Background removal → FashionCLIP embeddings → MLP classification head trained in PyTorch on the frozen embeddings: 0.974 accuracy on 4-class classification; reviewing 289 photos where cross-validated predictions disagreed with labels raised it from 0.961 to 0.970.</li>
+    <li>Built the FastAPI ML API the team's backend calls (pinned model versions, readiness check, API-key auth, request logs); the Azure OpenAI image-generation API fails results not similar enough to the original and logs prompt version, failure reason, latency and per-image cost.</li>
+    <li>Deployed the ML service as a Docker image with docker compose on an Azure VM (Linux): auto-rebuild after a merge to main passes CI, rollback on failure. Work went through PR review with CI tests; code written with Claude Code.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span>job-apply-agent — Job Posting Collection &amp; Requirement Matching · Personal</span><i>Nov 2026 – present</i></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/job-apply-agent" style="color:inherit;text-decoration:none">github.com/nopgae/job-apply-agent</a></span><span>Python, Claude API (structured output)</span></div>
+  <ul>
+    <li>Collects postings from Korean job sites and matches requirements against a list of verified experience with Claude structured output; a "met" answer whose quoted evidence is not in that list is downgraded to unmet in code.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span>Public Vehicle Auction Price Web App · Personal</span><i>Nov 2026</i></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest</span></div>
+  <ul>
+    <li>Collected 78,085 vehicle auction results from the Onbid public API into MySQL, logging calls, saved rows and errors per job; one script runs collection, loading, export and deployment daily; 28 Vitest tests.</li>
+  </ul>
+</div>
+<div class="item">
   <div class="row"><span>Reddit Sentiment &amp; Emotion Pipeline — Personal</span><i>Aug 2025 – Oct 2026</i></div>
   <div class="sub"><span><a href="https://github.com/nopgae/reddit-sentiment-roberta" style="color:inherit;text-decoration:none">github.com/nopgae/reddit-sentiment-roberta</a> · <a href="https://github.com/nopgae/feelreel-mini" style="color:inherit;text-decoration:none">feelreel-mini</a></span><span>PyTorch, Hugging Face, PRAW, LLaVA, pandas, matplotlib</span></div>
   <ul>

@@ -45,6 +45,29 @@
 
 <h2>프로젝트</h2>
 <div class="item">
+  <div class="row"><span>Clueless — 옷 사진 분석·코디 추천 · 팀 프로젝트(7명 중 ML 담당)</span><span>2026.11 ~ 2026.12</span></div>
+  <div class="sub"><span><a href="https://github.com/Hosoin/Clueless" style="color:inherit;text-decoration:none">github.com/Hosoin/Clueless</a> · SeSAC Microsoft AI School</span><span>PyTorch, FashionCLIP, FastAPI, Docker, Azure VM</span></div>
+  <ul>
+    <li>사진의 배경을 제거하고 FashionCLIP 임베딩을 뽑은 뒤 분류 모델을 올려 4분류 정확도 0.974. 고정한 임베딩 위에 올리는 분류 헤드(MLP)를 PyTorch로 학습. 교차검증으로 예측과 라벨이 어긋나는 사진 289장을 검토 목록으로 뽑아 정확도를 0.961에서 0.970으로 올림</li>
+    <li>팀의 백엔드가 호출하는 ML API를 FastAPI로 만들고 모델 버전 고정, 준비 상태 확인, API 키 인증, 요청 로그를 붙임. Azure OpenAI 이미지 생성 API는 결과가 원본과 충분히 비슷하지 않으면 실패로 처리하고 프롬프트 버전·실패 사유·응답 시간·한 장당 비용을 기록</li>
+    <li>ML 서비스를 Docker 이미지로 묶어 docker compose로 Azure VM(Linux)에 배포: main 머지 후 CI를 통과하면 자동 재빌드, 실패하면 이전 버전으로 되돌림. 작업은 PR 리뷰와 CI 테스트를 거쳐 반영. 코드는 Claude Code와 함께 작성</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span>job-apply-agent — 채용 공고 수집·자격요건 대조 · 개인</span><span>2026.11 ~ 진행 중</span></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/job-apply-agent" style="color:inherit;text-decoration:none">github.com/nopgae/job-apply-agent</a></span><span>Python, Claude API(구조화 출력)</span></div>
+  <ul>
+    <li>다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조. 모델이 "충족"이라고 답해도 근거 문장이 경험 목록에 없으면 코드에서 "미충족"으로 바꿈</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span>중고차 공매 시세 웹앱 · 개인</span><span>2026.11</span></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest</span></div>
+  <ul>
+    <li>온비드 공공 API의 차량 공매 결과 78,085건을 MySQL에 모으고 Vitest 테스트 28개로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, 매일 수집·적재·내보내기·배포를 스크립트 하나로 자동 실행</li>
+  </ul>
+</div>
+<div class="item">
   <div class="row"><span>Reddit 감성·감정 분석 파이프라인 · 개인</span><span>2025.08 ~ 2026.10</span></div>
   <div class="sub"><span><a href="https://github.com/nopgae/reddit-sentiment-roberta" style="color:inherit;text-decoration:none">github.com/nopgae/reddit-sentiment-roberta</a> · <a href="https://github.com/nopgae/feelreel-mini" style="color:inherit;text-decoration:none">feelreel-mini</a></span><span>PyTorch, Hugging Face, PRAW, LLaVA, pandas, matplotlib</span></div>
   <ul>
