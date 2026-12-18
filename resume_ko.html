@@ -48,7 +48,7 @@
   <div class="row"><span>Clueless — 옷 사진 분석·코디 추천 · 팀 프로젝트(7명 중 ML 담당)</span><span>2026.11 ~ 2026.12</span></div>
   <div class="sub"><span><a href="https://github.com/Hosoin/Clueless" style="color:inherit;text-decoration:none">github.com/Hosoin/Clueless</a> · SeSAC Microsoft AI School</span><span>PyTorch, FashionCLIP, FastAPI, Docker, Azure VM</span></div>
   <ul>
-    <li>사진의 배경을 제거하고 FashionCLIP 임베딩을 뽑은 뒤 분류 모델을 올려 4분류 정확도 0.974. 고정한 임베딩 위에 올리는 분류 헤드(MLP)를 PyTorch로 학습. 교차검증으로 예측과 라벨이 어긋나는 사진 289장을 검토 목록으로 뽑아 정확도를 0.961에서 0.970으로 올림</li>
+    <li>사진의 배경을 제거하고 FashionCLIP 임베딩을 뽑은 뒤 분류 모델을 올려 4분류 정확도 0.974. 고정한 임베딩 위에 올리는 분류 헤드(MLP)를 PyTorch로 학습. 교차검증으로 예측과 라벨이 어긋나는 사진 289장을 검토 목록으로 뽑아 정확도를 0.961에서 0.970으로 올림. 팀원이 직접 찍은 사진 185장에서는 0.859로 떨어져, 실제 사진 842장을 섞어 다시 학습해 실사진 시험 정확도를 0.843에서 0.871로 올림</li>
     <li>팀의 백엔드가 호출하는 ML API를 FastAPI로 만들고 모델 버전 고정, 준비 상태 확인, API 키 인증, 요청 로그를 붙임. Azure OpenAI 이미지 생성 API는 결과가 원본과 충분히 비슷하지 않으면 실패로 처리하고 프롬프트 버전·실패 사유·응답 시간·한 장당 비용을 기록</li>
     <li>ML 서비스를 Docker 이미지로 묶어 docker compose로 Azure VM(Linux)에 배포: main 머지 후 CI를 통과하면 자동 재빌드, 실패하면 이전 버전으로 되돌림. 작업은 PR 리뷰와 CI 테스트를 거쳐 반영. 코드는 Claude Code와 함께 작성</li>
   </ul>
@@ -61,10 +61,11 @@
   </ul>
 </div>
 <div class="item">
-  <div class="row"><span>중고차 공매 시세 웹앱 · 개인</span><span>2026.11</span></div>
-  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest</span></div>
+  <div class="row"><span>중고차 공매 시세 웹앱 · 개인</span><span>2026.11 ~ 진행 중</span></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions</span></div>
   <ul>
-    <li>온비드 공공 API의 차량 공매 결과 78,085건을 MySQL에 모으고 Vitest 테스트 28개로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, 매일 수집·적재·내보내기·배포를 스크립트 하나로 자동 실행</li>
+    <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 54개로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, GitHub Actions로 하루 두 번 DB 복원·수집·적재·내보내기·배포를 자동 실행</li>
+    <li>낙찰가 추정을 과거 데이터로만 학습해 6개월씩 4번 검증: 오차 중앙값 24~27%(같은 건에서 기존 방식 34~48%), 최저입찰가 하한을 넣으면 20~22%. 첫 회차 낙찰 여부는 로지스틱 회귀로 예측(AUC 0.79, 단순 규칙 0.77)</li>
   </ul>
 </div>
 <div class="item">
@@ -89,7 +90,7 @@
   <ul>
     <li>매장 찾기 페이지가 호출하는 데이터 요청을 Playwright로 분석하고, 그 요청을 직접 호출해 매장마다 들어가 확인해야 했던 주차 안내를 전국 2,212개 매장에서 일괄 수집 (안내 보유 2,199곳)</li>
     <li>자유 문장 안내를 무료·구매 시 무료·유료·불가로 나누는 규칙 파서: 표본 50개(AI 라벨) 기준 정확도 82%→92%, 테스트 21개·CI</li>
-    <li>AI 어시스턴트가 매장별 주차 안내 원문을 근거로 답하도록 지역별 데이터와 검색 스크립트를 스킬로 묶어 제공</li>
+    <li>AI 어시스턴트가 매장별 주차 안내 원문을 근거로 답하도록 지역별 데이터와 검색 스크립트를 스킬로 묶어 제공. 검색 스크립트는 공식 Python SDK로 find_parking 도구로 감싼 MCP 서버로도 만들어 Claude Code에 연결</li>
   </ul>
 </div>
 
@@ -109,13 +110,14 @@
 <table class="info">
   <tr><td class="k">프로그래밍</td><td>Python, SQL, R, JavaScript, TypeScript</td></tr>
   <tr><td class="k">데이터·ML</td><td>pandas, NumPy, scikit-learn, XGBoost, PyTorch, Hugging Face Transformers</td></tr>
-  <tr><td class="k">AI·LLM</td><td>Claude API, LLaVA, Claude Code, ChatGPT</td></tr>
-  <tr><td class="k">자동화·웹</td><td>Playwright, Beautiful Soup</td></tr>
-  <tr><td class="k">도구</td><td>Git, GitHub Actions, Linux, Docker, Jupyter, MySQL</td></tr>
+  <tr><td class="k">AI·LLM</td><td>Claude API(구조화 출력), MCP 서버(Python SDK), Azure OpenAI, LLaVA, Claude Code</td></tr>
+  <tr><td class="k">웹·백엔드</td><td>FastAPI, Next.js, Playwright, Beautiful Soup</td></tr>
+  <tr><td class="k">도구</td><td>Git, GitHub Actions, Linux, Docker, Azure VM, Jupyter, MySQL</td></tr>
 </table>
 
 <h2>기타</h2>
 <table class="info">
+  <tr><td class="k">자격증</td><td>Microsoft Certified: Azure AI Fundamentals (2026.12)</td></tr>
   <tr><td class="k">어학</td><td>한국어·영어 원어민 수준, TOEIC Speaking 160 (AL)</td></tr>
   <tr><td class="k">병역</td><td>군필 (육군, 2017.08 ~ 2018.06)</td></tr>
 </table>
