@@ -39,7 +39,7 @@
 <h2>TECHNICAL SKILLS</h2>
 <p><b>Languages:</b> Python, SQL, R, JavaScript, TypeScript</p>
 <p><b>Data &amp; ML:</b> Pandas, NumPy, Scikit-learn, PyTorch, HuggingFace Transformers, Jupyter, Spark</p>
-<p><b>AI &amp; LLM:</b> Claude Code (claude -p structured output), MCP servers (Python and TypeScript SDKs), Agent Skills, Azure OpenAI, LLaVA</p>
+<p><b>AI &amp; LLM:</b> Claude Code (claude -p structured output), MCP servers (Python and TypeScript SDKs), Agent Skills, Claude Code plugins, Azure OpenAI, LLaVA</p>
 <p><b>Web &amp; Backend:</b> FastAPI, Next.js, Playwright, Beautiful Soup, HTML/CSS</p>
 <p><b>Databases &amp; Tools:</b> MySQL, MongoDB, Git, GitHub Actions, Linux, Docker, Azure VM</p>
 
@@ -76,9 +76,9 @@
   <div class="row"><span>Public Vehicle Auction Price Web App · Personal</span><i>Nov 2026 – present</i></div>
   <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions, MCP</span></div>
   <ul>
-    <li>Collected about 79K vehicle auction results from the Onbid public API into MySQL, logging calls, saved rows and errors per job; GitHub Actions restores the DB, collects, loads, exports and deploys twice a day; 76 Vitest tests.</li>
+    <li>Collected about 79K vehicle auction results from the Onbid public API into MySQL, logging calls, saved rows and errors per job; GitHub Actions restores the DB, collects, loads, exports and deploys twice a day; 86 Vitest tests.</li>
     <li>Winning-bid estimate trained only on earlier data and tested on four 6-month windows: median error 24–27% (34–48% for the earlier method on the same items), 20–22% with a minimum-bid floor. First-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule).</li>
-    <li>Exposed the same data and estimation logic as an MCP server (official TypeScript SDK) with four tools (auction search, price estimate, sale round, similar cars), plus an Agent Skill for the call order and for attaching ranges and error to answers. Three real Claude runs replay on the site's /agent page; a 10-question eval with data-derived answers scored 10/10. Code written with Claude Code.</li>
+    <li>Exposed the same data and estimation logic, plus doc search with quote verification, as an MCP server (official TypeScript SDK) with six tools, and an Agent Skill for the call order and for attaching ranges and error to answers. Three real Claude runs replay on the site's /agent page; a 10-question eval with data-derived answers scored 10/10 (after rewording tool descriptions, a re-run cut tool calls from 20 to 14); doc search hit@3 17/22 on 22 questions. Code written with Claude Code.</li>
   </ul>
 </div>
 <div class="item">
@@ -109,6 +109,7 @@
 
 <h2>ADDITIONAL INFORMATION</h2>
 <p><b>Public write-up:</b> Casebook on running several Claude Code sessions (lead, workers, audit): four incidents, their causes and fixes — <a href="https://github.com/nopgae/agent-orchestration-casebook" style="color:inherit;text-decoration:none">github.com/nopgae/agent-orchestration-casebook</a></p>
+<p><b>Plugins:</b> Claude Code plugin marketplace bundling my own skills and MCP servers (vehicle auctions, Starbucks parking); passes claude plugin validate --strict — <a href="https://github.com/nopgae/claude-plugins" style="color:inherit;text-decoration:none">github.com/nopgae/claude-plugins</a></p>
 <p><b>Certification:</b> Microsoft Certified: Azure AI Fundamentals (Dec 2026)</p>
 <p><b>Languages:</b> Fluent in English and Korean (bilingual); TOEIC Speaking 160 (AL)</p>
 <p><b>Interests:</b> Web security CTF (webhacking.kr), Boston Dynamics Spot robotics</p>

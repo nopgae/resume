@@ -35,7 +35,7 @@
 <h2>경력사항</h2>
 <div class="item">
   <div class="row"><span>연구보조원 (Research Assistant) — 감정 이해 데이터셋 FeelReel</span><span>2024.06 ~ 2025.03</span></div>
-  <div class="sub"><span>Penn State Data Science Lab (Prof. Sharon Hwang) · IST 495 인턴십 학점 연계</span><span>미국 University Park, PA</span></div>
+  <div class="sub"><span>Penn State Data Science Lab (Prof. Sharon Hwang) · IST 495 인턴십 과목 연계</span><span>미국 University Park, PA</span></div>
   <ul>
     <li>Reddit 이미지 40만 건·댓글 500만 건 이상 규모의 감정 이해 벤치마크 FeelReel의 후속 연구 지원 (이전 버전 CVPR 2024 제출)</li>
     <li>프로젝트 데이터 수집 파이프라인을 통해 Reddit 이미지 게시물과 댓글을 수집·정리</li>
@@ -65,9 +65,9 @@
   <div class="row"><span>중고차 공매 시세 웹앱 · 개인</span><span>2026.11 ~ 진행 중</span></div>
   <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions, MCP</span></div>
   <ul>
-    <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 76개로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, GitHub Actions로 하루 두 번 DB 복원·수집·적재·내보내기·배포를 자동 실행</li>
+    <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 86개로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, GitHub Actions로 하루 두 번 DB 복원·수집·적재·내보내기·배포를 자동 실행</li>
     <li>낙찰가 추정을 과거 데이터로만 학습해 6개월씩 4번 검증: 오차 중앙값 24~27%(같은 건에서 기존 방식 34~48%), 최저입찰가 하한을 넣으면 20~22%. 첫 회차 낙찰 여부는 로지스틱 회귀로 예측(AUC 0.79, 단순 규칙 0.77)</li>
-    <li>같은 데이터·추정 로직을 공식 TypeScript SDK로 만든 MCP 서버의 도구 4개(공매 검색·낙찰가 추정·낙찰 회차·비슷한 차)로 내놓고, 도구 부르는 순서와 답에 범위·오차를 붙이는 규칙은 Agent Skill로 묶음. 실제 실행 기록 3개를 사이트 /agent에서 재생하고, 정답이 데이터로 정해지는 질문 10개 평가 10/10. 코드는 Claude Code와 함께 작성</li>
+    <li>같은 데이터·추정 로직과 문서 검색·인용 검증을 공식 TypeScript SDK로 만든 MCP 서버의 도구 6개로 내놓고, 부르는 순서와 답에 범위·오차를 붙이는 규칙은 Agent Skill로 묶음. 실제 실행 기록 3개를 사이트 /agent에서 재생, 정답이 데이터로 정해지는 질문 10개 평가 10/10(도구 설명을 고쳐 다시 돌리니 도구 호출 20 → 14번), 문서 검색 22문항 hit@3 17/22. 코드는 Claude Code와 함께 작성</li>
   </ul>
 </div>
 <div class="item">
@@ -112,7 +112,7 @@
 <table class="info">
   <tr><td class="k">프로그래밍</td><td>Python, SQL, R, JavaScript, TypeScript</td></tr>
   <tr><td class="k">데이터·ML</td><td>pandas, NumPy, scikit-learn, XGBoost, PyTorch, Hugging Face Transformers</td></tr>
-  <tr><td class="k">AI·LLM</td><td>Claude Code(claude -p 구조화 출력), MCP 서버(Python·TypeScript SDK), Agent Skills, Azure OpenAI, LLaVA</td></tr>
+  <tr><td class="k">AI·LLM</td><td>Claude Code(claude -p 구조화 출력), MCP 서버(Python·TypeScript SDK), Agent Skills, Claude Code 플러그인, Azure OpenAI, LLaVA</td></tr>
   <tr><td class="k">웹·백엔드</td><td>FastAPI, Next.js, Playwright, Beautiful Soup</td></tr>
   <tr><td class="k">도구</td><td>Git, GitHub Actions, Linux, Docker, Azure VM, Jupyter, MySQL</td></tr>
 </table>
@@ -120,6 +120,7 @@
 <h2>기타</h2>
 <table class="info">
   <tr><td class="k">공개 문서</td><td>Claude Code 세션 여러 개(리더·작업자·감사) 운영 사례집: 사고 4건의 원인과 고친 것 — <a href="https://github.com/nopgae/agent-orchestration-casebook" style="color:inherit;text-decoration:none">github.com/nopgae/agent-orchestration-casebook</a></td></tr>
+  <tr><td class="k">플러그인</td><td>직접 만든 스킬·MCP 서버(공매·스타벅스 주차)를 묶은 Claude Code 플러그인 마켓플레이스, claude plugin validate --strict 통과 — <a href="https://github.com/nopgae/claude-plugins" style="color:inherit;text-decoration:none">github.com/nopgae/claude-plugins</a></td></tr>
   <tr><td class="k">자격증</td><td>Microsoft Certified: Azure AI Fundamentals (2026.12)</td></tr>
   <tr><td class="k">어학</td><td>한국어·영어 원어민 수준, TOEIC Speaking 160 (AL)</td></tr>
   <tr><td class="k">병역</td><td>군필 (육군, 2017.08 ~ 2018.06)</td></tr>
