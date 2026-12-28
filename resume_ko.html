@@ -38,7 +38,7 @@
   <div class="sub"><span>Penn State Data Science Lab (Prof. Sharon Hwang) · IST 495 인턴십 과목 연계</span><span>미국 University Park, PA</span></div>
   <ul>
     <li>Reddit 이미지 40만 건·댓글 500만 건 이상 규모의 감정 이해 벤치마크 FeelReel의 후속 연구 지원 (이전 버전 CVPR 2024 제출)</li>
-    <li>프로젝트 데이터 수집 파이프라인을 통해 Reddit 이미지 게시물과 댓글을 수집·정리</li>
+    <li>연구실 파이프라인으로 Reddit 게시물과 댓글을 수집·정리하고 검수</li>
     <li>MTurk 설문(HIT) 페이지를 제작하고, 이를 통해 데이터셋 감정 주석에 대한 사람 평가(human evaluation) 응답 수집</li>
   </ul>
 </div>
@@ -65,7 +65,7 @@
   <div class="row"><span>중고차 공매 시세 웹앱 · 개인</span><span>2026.11 ~ 진행 중</span></div>
   <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions, MCP</span></div>
   <ul>
-    <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 80개 이상으로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, 맥에서 DB 복원·수집·적재 후 덤프를 저장하면 GitHub Actions가 빌드·배포(공공 API가 GitHub 러너에서 시간 초과돼 수집만 맥으로 옮김)</li>
+    <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 80개 이상으로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, GitHub Actions가 수집부터 배포까지 하도록 하루 두 번 예약. 공공 API 연결이 될 때와 안 될 때가 있어, 안 되면 새 서버에서 다시 시작하게 함(최대 5번)</li>
     <li>낙찰가 추정을 과거 데이터로만 학습해 6개월씩 4번 검증: 오차 중앙값 24~27%(같은 건에서 기존 방식 34~48%), 최저입찰가 하한을 넣으면 20~22%. 첫 회차 낙찰 여부는 로지스틱 회귀로 예측(AUC 0.79, 단순 규칙 0.77)</li>
     <li>같은 데이터·추정 로직과 문서 검색·인용 검증을 공식 TypeScript SDK로 만든 MCP 서버의 도구 7개로 내놓고, 부르는 순서와 답에 범위·오차를 붙이는 규칙은 Agent Skill로 묶음. 실제 실행 기록 3개를 사이트 /agent에서 재생, 정답이 데이터로 정해지는 질문 10개 평가 10/10(도구 설명을 고쳐 다시 돌리니 도구 호출 20 → 14번), 문서 검색 22문항 hit@3 17/22. 코드는 Claude Code와 함께 작성</li>
   </ul>
