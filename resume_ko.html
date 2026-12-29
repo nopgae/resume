@@ -30,7 +30,7 @@
 <div class="pf">포트폴리오 ▶ <a href="https://jonginchoi.vercel.app">https://jonginchoi.vercel.app</a></div>
 
 <h2>요약</h2>
-<p>Penn State 응용데이터과학 전공(2025.05 졸업). Python으로 데이터를 모으고, 모델 결과를 비교·검증하고, 반복 업무를 자동화합니다. 연구보조원으로 Reddit 이미지 40만 건 규모의 감정 이해 벤치마크 FeelReel 연구를 지원했습니다. 미국에서 고교·대학을 마친 13년 경험으로 한국어와 영어 모두 원어민 수준입니다. 프로젝트별 문제·과정·결과는 포트폴리오에 정리했습니다.</p>
+<p>Penn State 응용데이터과학 전공(2025.05 졸업). AI가 쓸 도구(MCP 서버)를 만들고, AI의 답과 모델의 예측이 맞는지 데이터와 코드로 확인합니다. 7명 팀 프로젝트에서 ML을 맡아 옷 사진 분석 API를 Azure 서버에 배포했습니다. 연구보조원으로 Reddit 이미지 40만 건 규모의 감정 이해 벤치마크 FeelReel 연구를 지원했습니다. 미국에서 고교·대학을 마친 13년 경험으로 한국어와 영어 모두 원어민 수준입니다. 프로젝트별 문제·과정·결과는 포트폴리오에 정리했습니다.</p>
 
 <h2>경력사항</h2>
 <div class="item">
@@ -48,7 +48,7 @@
   <div class="row"><span>Clueless — 옷 사진 분석·코디 추천 · 팀 프로젝트(7명 중 ML 담당)</span><span>2026.11 ~ 2026.12</span></div>
   <div class="sub"><span><a href="https://github.com/Hosoin/Clueless" style="color:inherit;text-decoration:none">github.com/Hosoin/Clueless</a> · SeSAC Microsoft AI School</span><span>PyTorch, FashionCLIP, FastAPI, Docker, Azure VM</span></div>
   <ul>
-    <li>사진의 배경을 제거하고 FashionCLIP 임베딩을 뽑은 뒤 분류 모델을 올려 4분류 정확도 0.974. 고정한 임베딩 위에 올리는 분류 헤드(MLP)를 PyTorch로 학습. 교차검증으로 예측과 라벨이 어긋나는 사진 289장을 검토 목록으로 뽑아 정확도를 0.961에서 0.970으로 올림. 중고거래에 올라온 실제 옷 사진 185장에서는 0.859로 떨어져, 실제 사진 842장을 섞어 다시 학습해 실사진 시험 정확도를 0.843에서 0.871로 올림</li>
+    <li>사진의 배경을 제거하고 FashionCLIP 임베딩을 뽑은 뒤 분류 모델을 올려 4분류 정확도 0.974. 고정한 임베딩 위에 올리는 분류 헤드(MLP)를 PyTorch로 학습. 교차검증으로 예측과 라벨이 어긋나는 사진 289장을 검토 목록으로 뽑아 정확도를 0.961에서 0.970으로 올림. 중고거래에 올라온 실제 옷 사진 185장에서는 0.859로 떨어져, 실제 사진 842장의 절반을 섞어 다시 학습하고 나머지 절반에서 0.843을 0.871로 올림(섞는 횟수를 같은 시험에서 골라 실제보다 높을 수 있음)</li>
     <li>팀의 백엔드가 호출하는 ML API를 FastAPI로 만들고 모델 버전 고정, 준비 상태 확인, API 키 인증, 요청 로그를 붙임. Azure OpenAI 이미지 생성 API는 결과가 원본과 충분히 비슷하지 않으면 실패로 처리하고 프롬프트 버전·실패 사유·응답 시간·한 장당 비용을 기록</li>
     <li>ML 서비스를 Docker 이미지로 묶어 docker compose로 Azure VM(Linux)에 배포: main 머지 후 CI를 통과하면 자동 재빌드, 실패하면 이전 버전으로 되돌림. 작업은 PR 리뷰와 CI 테스트를 거쳐 반영. 코드는 Claude Code와 함께 작성</li>
   </ul>
@@ -58,7 +58,7 @@
   <div class="sub"><span><a href="https://github.com/nopgae/job-apply-agent" style="color:inherit;text-decoration:none">github.com/nopgae/job-apply-agent</a></span><span>Python, Claude Code(claude -p 구조화 출력), GitHub Actions</span></div>
   <ul>
     <li>다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조. 모델이 "충족"이라고 답해도 근거 문장이 경험 목록에 없으면 코드에서 "미충족"으로 바꿈</li>
-    <li>자소서 사실 검사기를 가상 인물 원장과 초안 문장 42개로 평가하고, 가장 많이 놓친 유형(원장에 없는 도구 이름)을 잡는 검사를 더해 재현율 0.52 → 0.72(통과해야 할 13개 중 오탐 1개). GitHub Actions가 push마다 평가를 돌려 기준 미달이면 실패. 코드는 Claude Code와 함께 작성</li>
+    <li>자소서 사실 검사기를 가상 인물 원장과 초안 문장 42개로 평가하고, 가장 많이 놓친 유형(원장에 없는 도구 이름)을 잡는 검사를 더해 재현율 0.52 → 0.72(고칠 때 본 같은 문장으로 다시 잰 값, 통과해야 할 13개 중 오탐 1개). GitHub Actions가 push마다 평가를 돌려 기준 미달이면 실패. 코드는 Claude Code와 함께 작성</li>
   </ul>
 </div>
 <div class="item">
@@ -67,7 +67,9 @@
   <ul>
     <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 80개 이상으로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, GitHub Actions가 수집부터 배포까지 하도록 하루 두 번 예약. 공공 API 연결이 될 때와 안 될 때가 있어, 안 되면 새 서버에서 다시 시작하게 함(최대 5번)</li>
     <li>낙찰가 추정을 과거 데이터로만 학습해 6개월씩 4번 검증: 오차 중앙값 24~27%(같은 건에서 기존 방식 34~48%), 최저입찰가 하한을 넣으면 20~22%. 첫 회차 낙찰 여부는 로지스틱 회귀로 예측(AUC 0.79, 단순 규칙 0.77)</li>
-    <li>같은 데이터·추정 로직과 문서 검색·인용 검증을 공식 TypeScript SDK로 만든 MCP 서버의 도구 7개로 내놓고, 부르는 순서와 답에 범위·오차를 붙이는 규칙은 Agent Skill로 묶음. 실제 실행 기록 3개를 사이트 /agent에서 재생, 정답이 데이터로 정해지는 질문 10개 평가 10/10(도구 설명을 고쳐 다시 돌리니 도구 호출 20 → 14번), 문서 검색 22문항 hit@3 17/22. 코드는 Claude Code와 함께 작성</li>
+    <li>낙찰 기록보다 두 해 이상 새 차나 더 오래된 차에는 값을 내지 않게 함. 과거 낙찰로 재니 두 해 이상 새 차는 80% 범위가 51%만 맞았기 때문(기록 안은 76%). 휘발유차와 섞여 있던 전기·하이브리드·수소차를 나눠 투싼의 오차 중앙값이 26.7%에서 16.4%로 줄었지만, 레이 전기(28.9 → 31.2%) 등 일부 모델은 나빠짐</li>
+    <li>같은 데이터·추정 로직과 문서 검색·인용 검증을 공식 TypeScript SDK로 만든 MCP 서버의 도구 7개로 내놓고, 부르는 순서와 답에 범위·오차를 붙이는 규칙은 Agent Skill로 묶음. 실제 실행 기록 3개를 사이트 /agent에서 재생, 정답이 데이터로 정해지는 질문 10개 평가 10/10(도구 설명을 고쳐 다시 돌리니 도구 호출 20 → 14번), 문서 검색 22문항 hit@3 17/22</li>
+    <li>MCP 공식 확장(MCP Apps)으로 대화창 안에 차 카드, 예상가와 범위, 두 차 비교 화면을 띄움. 공식 예제 앱에서만 확인했고, 화면을 지원하지 않는 앱에는 전처럼 글로 답함. 코드는 Claude Code와 함께 작성</li>
   </ul>
 </div>
 <div class="item">
@@ -112,7 +114,7 @@
 <table class="info">
   <tr><td class="k">프로그래밍</td><td>Python, SQL, R, JavaScript, TypeScript</td></tr>
   <tr><td class="k">데이터·ML</td><td>pandas, NumPy, scikit-learn, XGBoost, PyTorch, Hugging Face Transformers</td></tr>
-  <tr><td class="k">AI·LLM</td><td>Claude Code(claude -p 구조화 출력), MCP 서버(Python·TypeScript SDK), Agent Skills, Claude Code 플러그인, Azure OpenAI, LLaVA</td></tr>
+  <tr><td class="k">AI·LLM</td><td>Claude Code(claude -p 구조화 출력), MCP 서버(Python·TypeScript SDK), MCP Apps, Agent Skills, Claude Code 플러그인, Azure OpenAI, LLaVA</td></tr>
   <tr><td class="k">웹·백엔드</td><td>FastAPI, Next.js, Playwright, Beautiful Soup</td></tr>
   <tr><td class="k">도구</td><td>Git, GitHub Actions, Linux, Docker, Azure VM, Jupyter, MySQL</td></tr>
 </table>

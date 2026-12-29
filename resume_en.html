@@ -39,8 +39,8 @@
 
 <h2>TECHNICAL SKILLS</h2>
 <p><b>Languages:</b> Python, SQL, R, JavaScript, TypeScript</p>
-<p><b>Data &amp; ML:</b> Pandas, NumPy, Scikit-learn, PyTorch, HuggingFace Transformers, Jupyter, Spark</p>
-<p><b>AI &amp; LLM:</b> Claude Code (claude -p structured output), MCP servers (Python and TypeScript SDKs), Agent Skills, Claude Code plugins, Azure OpenAI, LLaVA</p>
+<p><b>Data &amp; ML:</b> Pandas, NumPy, Scikit-learn, PyTorch, HuggingFace Transformers, Jupyter, Spark (coursework)</p>
+<p><b>AI &amp; LLM:</b> Claude Code (claude -p structured output), MCP servers (Python and TypeScript SDKs), MCP Apps, Agent Skills, Claude Code plugins, Azure OpenAI, LLaVA</p>
 <p><b>Web &amp; Backend:</b> FastAPI, Next.js, Playwright, Beautiful Soup, HTML/CSS</p>
 <p><b>Databases &amp; Tools:</b> MySQL, MongoDB, Git, GitHub Actions, Linux, Docker, Azure VM</p>
 
@@ -60,7 +60,7 @@
   <div class="row"><span>Clueless — Clothing Photo Analysis &amp; Outfit Recommendation · Team of 7, ML role</span><i>Nov – Dec 2026</i></div>
   <div class="sub"><span><a href="https://github.com/Hosoin/Clueless" style="color:inherit;text-decoration:none">github.com/Hosoin/Clueless</a> · SeSAC Microsoft AI School team project</span><span>PyTorch, FashionCLIP, FastAPI, Docker, Azure VM</span></div>
   <ul>
-    <li>Background removal → FashionCLIP embeddings → MLP classification head trained in PyTorch on the frozen embeddings: 0.974 accuracy on 4-class classification; reviewing 289 photos where cross-validated predictions disagreed with labels raised it from 0.961 to 0.970. On 185 real clothing photos from secondhand listings it fell to 0.859; retraining with 842 real photos mixed in raised the real-photo test from 0.843 to 0.871.</li>
+    <li>Background removal → FashionCLIP embeddings → MLP classification head trained in PyTorch on the frozen embeddings: 0.974 accuracy on 4-class classification; reviewing 289 photos where cross-validated predictions disagreed with labels raised it from 0.961 to 0.970. On 185 real clothing photos from secondhand listings it fell to 0.859; retraining with half of 842 real photos mixed in raised accuracy on the other half from 0.843 to 0.871 (possibly optimistic: the mixing ratio was chosen on that same test).</li>
     <li>Built the FastAPI ML API the team's backend calls (pinned model versions, readiness check, API-key auth, request logs); the Azure OpenAI image-generation API fails results not similar enough to the original and logs prompt version, failure reason, latency and per-image cost.</li>
     <li>Deployed the ML service as a Docker image with docker compose on an Azure VM (Linux): auto-rebuild after a merge to main passes CI, rollback on failure. Work went through PR review with CI tests; code written with Claude Code.</li>
   </ul>
@@ -70,7 +70,7 @@
   <div class="sub"><span><a href="https://github.com/nopgae/job-apply-agent" style="color:inherit;text-decoration:none">github.com/nopgae/job-apply-agent</a></span><span>Python, Claude Code (claude -p structured output), GitHub Actions</span></div>
   <ul>
     <li>Collects postings from Korean job sites and matches requirements against a list of verified experience with Claude structured output; a "met" answer whose quoted evidence is not in that list is downgraded to unmet in code.</li>
-    <li>Evaluated the cover-letter fact checker on a fictional profile and 42 draft sentences; added a check for the most-missed type (tool names not in the profile), raising recall from 0.52 to 0.72 (1 false positive out of 13 correct sentences). GitHub Actions runs the evaluation on every push and fails below the threshold. Code written with Claude Code.</li>
+    <li>Evaluated the cover-letter fact checker on a fictional profile and 42 draft sentences; added a check for the most-missed type (tool names not in the profile), raising recall from 0.52 to 0.72 on the same sentences (1 false positive out of 13 correct ones). GitHub Actions runs the evaluation on every push and fails below the threshold. Code written with Claude Code.</li>
   </ul>
 </div>
 <div class="item">
@@ -79,7 +79,9 @@
   <ul>
     <li>Collected about 79K vehicle auction results from the Onbid public API into MySQL, logging calls, saved rows and errors per job; GitHub Actions is scheduled twice a day to collect, build and deploy; because the public API is only sometimes reachable from its runners, a run that cannot connect restarts on a new runner (up to 5 tries); 80+ Vitest tests.</li>
     <li>Winning-bid estimate trained only on earlier data and tested on four 6-month windows: median error 24–27% (34–48% for the earlier method on the same items), 20–22% with a minimum-bid floor. First-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule).</li>
-    <li>Exposed the same data and estimation logic, plus doc search with quote verification, as an MCP server (official TypeScript SDK) with seven tools, and an Agent Skill for the call order and for attaching ranges and error to answers. Three real Claude runs replay on the site's /agent page; a 10-question eval with data-derived answers scored 10/10 (after rewording tool descriptions, a re-run cut tool calls from 20 to 14); doc search hit@3 17/22 on 22 questions. Code written with Claude Code.</li>
+    <li>Gives no price for cars two or more model years newer than the sales record, or older than it: on past sales the 80% range held for only 51% of the newer ones (76% within the record). Separating electric, hybrid and hydrogen cars from petrol groups cut the Tucson's median error from 26.7% to 16.4%, though some models got worse (Ray EV 28.9% to 31.2%).</li>
+    <li>Exposed the same data and estimation logic, plus doc search with quote verification, as an MCP server (official TypeScript SDK) with seven tools, and an Agent Skill for the call order and for attaching ranges and error to answers. Three real Claude runs replay on the site's /agent page; a 10-question eval with data-derived answers scored 10/10 (after rewording tool descriptions, a re-run cut tool calls from 20 to 14); doc search hit@3 17/22 on 22 questions.</li>
+    <li>Added in-chat views with the official MCP Apps extension: car cards, the estimate with its range, and a two-car comparison. Checked only in the official example host; apps without support still get text answers. Code written with Claude Code.</li>
   </ul>
 </div>
 <div class="item">
