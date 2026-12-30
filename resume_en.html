@@ -66,6 +66,25 @@
   </ul>
 </div>
 <div class="item">
+  <div class="row"><span>Customer Support Agent for a Fictional Bedding Shop · Personal</span><i>Dec 2026</i></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/support-desk" style="color:inherit;text-decoration:none">github.com/nopgae/support-desk</a></span><span>TypeScript, MCP Apps, Claude, Python (document search)</span></div>
+  <ul>
+    <li>The agent looks up orders and 66 documents, then opens cancel, return and exchange forms inside the chat. Code decides eligibility and shipping fees; only the customer can confirm, because the model has no tool for it.</li>
+    <li>Passed 109 of 120 runs (40 new conversations, 3 runs each), but 25 passing answers still contained a wrong or unsupported statement; fixed one of these, the shipping cutoff, and have not scored the fixed version on new conversations. Fake shop and orders, no real users; questions and grading by Claude and code. Code written with Claude Code.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span>Public Vehicle Auction Price Web App · Personal</span><i>Nov 2026 – present</i></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions, MCP</span></div>
+  <ul>
+    <li>Collected about 79K vehicle auction results from the Onbid public API into MySQL, logging calls, saved rows and errors per job; GitHub Actions is scheduled twice a day to collect, build and deploy; because the public API is only sometimes reachable from its runners, a run that cannot connect restarts on a new runner (up to 5 tries); 180+ Vitest tests.</li>
+    <li>Winning-bid estimate trained only on earlier data and tested on four 6-month windows: median error 24–27% (34–48% for the earlier method on the same items), 20–22% with a minimum-bid floor. First-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule).</li>
+    <li>Gives no price for cars two or more model years newer than the sales record, or older than it: on past sales the 80% range held for only 51% of the newer ones (76% within the record).</li>
+    <li>Added a page that works out how much to bid: it takes the retail price the user enters and subtracts repairs, taxes and a safety margin. Fixed arithmetic, no AI; when repair costs are unknown, it does not call the result a maximum bid. How often its advice is right has not been measured.</li>
+    <li>Exposed the same data and estimation logic, plus doc search with quote verification, as an MCP server (official TypeScript SDK) with seven tools, and an Agent Skill for the call order and for attaching ranges and error to answers. Three real Claude runs replay on the site's /agent page; a 10-question eval surfaced 10 cargo trucks mislabeled as passenger cars, and the filter was fixed to exclude them; doc search hit@3 17/22. Also shows a car comparison inside the chat with MCP Apps (checked only in the official example host). Code written with Claude Code.</li>
+  </ul>
+</div>
+<div class="item">
   <div class="row"><span>job-apply-agent — Job Posting Collection &amp; Requirement Matching · Personal</span><i>Nov 2026 – present</i></div>
   <div class="sub"><span><a href="https://github.com/nopgae/job-apply-agent" style="color:inherit;text-decoration:none">github.com/nopgae/job-apply-agent</a></span><span>Python, Claude Code (claude -p structured output), GitHub Actions</span></div>
   <ul>
@@ -74,39 +93,26 @@
   </ul>
 </div>
 <div class="item">
-  <div class="row"><span>Public Vehicle Auction Price Web App · Personal</span><i>Nov 2026 – present</i></div>
-  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions, MCP</span></div>
+  <div class="row"><span>Starbucks Korea Parking Finder — Personal</span><i>Apr 2026 (updates Oct–Dec 2026)</i></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/starbucks-parking-finder" style="color:inherit;text-decoration:none">github.com/nopgae/starbucks-parking-finder</a></span><span>TypeScript, JavaScript, Playwright, Python, GitHub Actions</span></div>
   <ul>
-    <li>Collected about 79K vehicle auction results from the Onbid public API into MySQL, logging calls, saved rows and errors per job; GitHub Actions is scheduled twice a day to collect, build and deploy; because the public API is only sometimes reachable from its runners, a run that cannot connect restarts on a new runner (up to 5 tries); 80+ Vitest tests.</li>
-    <li>Winning-bid estimate trained only on earlier data and tested on four 6-month windows: median error 24–27% (34–48% for the earlier method on the same items), 20–22% with a minimum-bid floor. First-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule).</li>
-    <li>Gives no price for cars two or more model years newer than the sales record, or older than it: on past sales the 80% range held for only 51% of the newer ones (76% within the record). Separating electric, hybrid and hydrogen cars from petrol groups cut the Tucson's median error from 26.7% to 16.4%, though some models got worse (Ray EV 28.9% to 31.2%).</li>
-    <li>Exposed the same data and estimation logic, plus doc search with quote verification, as an MCP server (official TypeScript SDK) with seven tools, and an Agent Skill for the call order and for attaching ranges and error to answers. Three real Claude runs replay on the site's /agent page; a 10-question eval surfaced 10 cargo trucks mislabeled as passenger cars, and the filter was fixed to exclude them; doc search hit@3 17/22 on 22 questions.</li>
-    <li>Added in-chat views with the official MCP Apps extension: car cards, the estimate with its range, and a two-car comparison. Checked only in the official example host; apps without support still get text answers. Code written with Claude Code.</li>
+    <li>Used Playwright to find the JSON request behind the store locator, then collected parking notes for all 2,212 stores (2,199 with a note).</li>
+    <li>Wrote a rule-based parser that turns free-text notes into free / free-with-purchase / paid / unavailable; accuracy 82%→92% on a 50-note sample (AI-labeled), with 24 parser tests in CI.</li>
+    <li>Built a <a href="https://nopgae.github.io/starbucks-parking-finder/" style="color:inherit">web page</a> that answers questions typed in Korean using fixed rules, not AI, and says which conditions it could not filter. On 22 questions it had not seen, 4 answers were wrong or silently skipped a condition; fixed all 4.</li>
+    <li>Also packaged the data and search as a skill and an MCP server (official Python SDK) so AI assistants answer from each store's own note. Code written with Claude Code.</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><span>Reddit Emotion Analysis — Personal Follow-up with LLMs</span><i>Mar 2026 – Oct 2026</i></div>
   <div class="sub"><span><a href="https://github.com/nopgae/reddit-sentiment-roberta" style="color:inherit;text-decoration:none">github.com/nopgae/reddit-sentiment-roberta</a> · <a href="https://github.com/nopgae/feelreel-mini" style="color:inherit;text-decoration:none">feelreel-mini</a></span><span>PyTorch, Hugging Face, PRAW, LLaVA, pandas, matplotlib</span></div>
   <ul>
-    <li>Rebuilt the analysis side of my RA work on my own with public models: Reddit JSON API collection, batched inference with a pre-trained RoBERTa sentiment model, aggregation and charts; scored 563 posts across 7 e-commerce, logistics and supply-chain subreddits (r/supplychain +0.20 vs r/ecommerce −0.37).</li>
-    <li>Extended it with an LLM: GoEmotions labels (RoBERTa, 28 emotions) on image posts, then asked LLaVA 7B what in each image triggered the emotion; charted emotion distributions across 8 image-heavy subreddits.</li>
-    <li>Uses none of the lab's code or data (the original dataset is not public).</li>
+    <li>Rebuilt the analysis side of my RA work with public models: scored 563 posts from 7 subreddits with a pre-trained RoBERTa model, then asked LLaVA 7B what in each image post triggered the emotion. Uses none of the lab's code or data.</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><span>U.S. Used-Car Depreciation — Individual Project, Penn State STAT 380</span><i>Spring 2025 (extended Dec 2026)</i></div>
   <ul>
-    <li>(Spring 2025) Cleaned 56K U.S. used-car listings in R; modeled price on age and mileage and estimated depreciation and price-rebound ages per model.</li>
-    <li>(Dec 2026, with Claude Code) Compared models on 11K held-out listings, cutting median error from 35% (original linear model) to 9.7%; chose mixed effects, on par with random forest (9.9%), for its readable per-model depreciation rates. Retracted my original finding that prices rebound at 10.8 years: simulated markets where prices only fall gave 10.7.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="row"><span>Starbucks Korea Parking Finder — Personal</span><i>Apr 2026 (updates Oct–Nov 2026)</i></div>
-  <div class="sub"><span><a href="https://github.com/nopgae/starbucks-parking-finder" style="color:inherit;text-decoration:none">github.com/nopgae/starbucks-parking-finder</a></span><span>TypeScript, Playwright, Python, GitHub Actions</span></div>
-  <ul>
-    <li>Used Playwright to find the JSON request behind the store locator, then called it directly to collect parking notes for all 2,212 stores (2,199 with a note) instead of checking each store page by hand.</li>
-    <li>Wrote a rule-based parser that turns free-text notes into free / free-with-purchase / paid / unavailable; accuracy 82%→92% on a 50-note sample (AI-labeled), with 24 unit tests run on every push by GitHub Actions.</li>
-    <li>Packaged per-region data files and a search script as a skill so AI assistants answer from each store's own note; the search script also runs as an MCP server (official Python SDK, find_parking tool) connected to Claude Code.</li>
+    <li>Modeled 56K U.S. used-car listings in R for a course project. In Dec 2026, reworked it with Claude Code: cut median error from 35% to 9.7%, and retracted my original finding that prices rebound at 10.8 years, because simulated markets where prices only fall gave nearly the same age.</li>
   </ul>
 </div>
 

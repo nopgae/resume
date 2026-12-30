@@ -54,6 +54,25 @@
   </ul>
 </div>
 <div class="item">
+  <div class="row"><span>고객 상담 AI — 가상의 이불 가게 · 개인</span><span>2026.12</span></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/support-desk" style="color:inherit;text-decoration:none">github.com/nopgae/support-desk</a></span><span>TypeScript, MCP Apps, Claude, Python(문서 검색)</span></div>
+  <ul>
+    <li>AI가 주문과 문서 66개를 찾아 답하고 취소·반품·교환 신청서를 대화 안에 띄움. 가능 여부와 배송비는 코드가 계산하고, 확정은 고객만 화면에서 할 수 있음(AI에는 확정 도구가 없음)</li>
+    <li>새 대화 40개를 세 번씩 시험해 120번 중 109번 통과. 통과한 답 중 25개에도 틀리거나 근거 없는 말이 있어 그중 배송 마감 안내를 고쳤고, 고친 판은 새 대화로 재지 않음. 가게와 주문은 가짜이고 실사용자는 없으며, 문제 작성과 채점은 Claude와 코드가 함. 코드는 Claude Code와 함께 작성</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><span>중고차 공매 시세 웹앱 · 개인</span><span>2026.11 ~ 진행 중</span></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions, MCP</span></div>
+  <ul>
+    <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 180개 이상으로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, GitHub Actions가 수집부터 배포까지 하도록 하루 두 번 예약. 공공 API 연결이 될 때와 안 될 때가 있어, 안 되면 새 서버에서 다시 시작하게 함(최대 5번)</li>
+    <li>낙찰가 추정을 과거 데이터로만 학습해 6개월씩 4번 검증: 오차 중앙값 24~27%(같은 건에서 기존 방식 34~48%), 최저입찰가 하한을 넣으면 20~22%. 첫 회차 낙찰 여부는 로지스틱 회귀로 예측(AUC 0.79, 단순 규칙 0.77)</li>
+    <li>낙찰 기록보다 두 해 이상 새 차나 더 오래된 차에는 값을 내지 않게 함. 과거 낙찰로 재니 두 해 이상 새 차는 80% 범위가 51%만 맞았기 때문(기록 안은 76%)</li>
+    <li>얼마까지 입찰해도 되는지 계산하는 화면을 추가: 사용자가 넣은 소매가에서 수리비·세금·여유 금액을 빼 최대 입찰가를 냄. AI가 아닌 정해진 계산이고, 수리비를 모르면 최대 입찰가라고 부르지 않음. 결론이 맞은 비율은 아직 재지 못함</li>
+    <li>같은 데이터·추정 로직과 문서 검색·인용 검증을 공식 TypeScript SDK로 만든 MCP 서버의 도구 7개로 내놓고, 부르는 순서와 답에 범위·오차를 붙이는 규칙은 Agent Skill로 묶음. 실제 실행 기록 3개를 사이트 /agent에서 재생, 질문 10개로 평가하는 과정에서 승용차로 잘못 분류된 화물차 10대를 찾아 필터를 고침, 문서 검색 22문항 hit@3 17/22. MCP 공식 확장(MCP Apps)으로 대화창 안에 차 비교 화면도 띄움(공식 예제 앱에서만 확인). 코드는 Claude Code와 함께 작성</li>
+  </ul>
+</div>
+<div class="item">
   <div class="row"><span>job-apply-agent — 채용 공고 수집·자격요건 대조 · 개인</span><span>2026.11 ~ 진행 중</span></div>
   <div class="sub"><span><a href="https://github.com/nopgae/job-apply-agent" style="color:inherit;text-decoration:none">github.com/nopgae/job-apply-agent</a></span><span>Python, Claude Code(claude -p 구조화 출력), GitHub Actions</span></div>
   <ul>
@@ -62,39 +81,26 @@
   </ul>
 </div>
 <div class="item">
-  <div class="row"><span>중고차 공매 시세 웹앱 · 개인</span><span>2026.11 ~ 진행 중</span></div>
-  <div class="sub"><span><a href="https://github.com/nopgae/used-car-compare" style="color:inherit;text-decoration:none">github.com/nopgae/used-car-compare</a></span><span>TypeScript, Next.js, MySQL, Vitest, GitHub Actions, MCP</span></div>
+  <div class="row"><span>스타벅스 매장 주차 검색 서비스 · 개인</span><span>2026.04 (개선 2026.10~12)</span></div>
+  <div class="sub"><span><a href="https://github.com/nopgae/starbucks-parking-finder" style="color:inherit;text-decoration:none">github.com/nopgae/starbucks-parking-finder</a></span><span>TypeScript, JavaScript, Playwright, Python, GitHub Actions</span></div>
   <ul>
-    <li>온비드 공공 API의 차량 공매 결과 약 7.9만 건을 MySQL에 모으고 Vitest 테스트 80개 이상으로 검증. 수집 작업마다 호출 수·저장 건수·오류를 기록 테이블에 남기고, GitHub Actions가 수집부터 배포까지 하도록 하루 두 번 예약. 공공 API 연결이 될 때와 안 될 때가 있어, 안 되면 새 서버에서 다시 시작하게 함(최대 5번)</li>
-    <li>낙찰가 추정을 과거 데이터로만 학습해 6개월씩 4번 검증: 오차 중앙값 24~27%(같은 건에서 기존 방식 34~48%), 최저입찰가 하한을 넣으면 20~22%. 첫 회차 낙찰 여부는 로지스틱 회귀로 예측(AUC 0.79, 단순 규칙 0.77)</li>
-    <li>낙찰 기록보다 두 해 이상 새 차나 더 오래된 차에는 값을 내지 않게 함. 과거 낙찰로 재니 두 해 이상 새 차는 80% 범위가 51%만 맞았기 때문(기록 안은 76%). 휘발유차와 섞여 있던 전기·하이브리드·수소차를 나눠 투싼의 오차 중앙값이 26.7%에서 16.4%로 줄었지만, 레이 전기(28.9 → 31.2%) 등 일부 모델은 나빠짐</li>
-    <li>같은 데이터·추정 로직과 문서 검색·인용 검증을 공식 TypeScript SDK로 만든 MCP 서버의 도구 7개로 내놓고, 부르는 순서와 답에 범위·오차를 붙이는 규칙은 Agent Skill로 묶음. 실제 실행 기록 3개를 사이트 /agent에서 재생, 질문 10개로 평가하는 과정에서 승용차로 잘못 분류된 화물차 10대를 찾아 필터를 고침, 문서 검색 22문항 hit@3 17/22</li>
-    <li>MCP 공식 확장(MCP Apps)으로 대화창 안에 차 카드, 예상가와 범위, 두 차 비교 화면을 띄움. 공식 예제 앱에서만 확인했고, 화면을 지원하지 않는 앱에는 전처럼 글로 답함. 코드는 Claude Code와 함께 작성</li>
+    <li>매장 찾기 페이지의 데이터 요청을 Playwright로 찾아, 전국 2,212개 매장의 주차 안내를 한 번에 수집 (안내 보유 2,199곳)</li>
+    <li>자유 문장 안내를 무료·구매 시 무료·유료·불가로 나누는 규칙 파서: 표본 50개(AI 라벨) 기준 정확도 82%→92%, 테스트 24개·CI</li>
+    <li><a href="https://nopgae.github.io/starbucks-parking-finder/" style="color:inherit">웹 화면</a>의 '말로 물어보기'는 AI 없이 정해진 규칙으로 한국어 질문을 읽고, 거르지 못한 조건은 답에 밝힘. 처음 보는 질문 22개 중 4개에서 틀리거나 조건을 말없이 지나쳐 고침</li>
+    <li>AI가 매장별 안내 원문을 근거로 답하도록 데이터와 검색 스크립트를 스킬과 MCP 서버(공식 Python SDK)로도 제공. 코드는 Claude Code와 함께 작성</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><span>Reddit 감정 분석 — LLM으로 고도화해 본 개인 프로젝트</span><span>2026.03 ~ 2026.10</span></div>
   <div class="sub"><span><a href="https://github.com/nopgae/reddit-sentiment-roberta" style="color:inherit;text-decoration:none">github.com/nopgae/reddit-sentiment-roberta</a> · <a href="https://github.com/nopgae/feelreel-mini" style="color:inherit;text-decoration:none">feelreel-mini</a></span><span>PyTorch, Hugging Face, PRAW, LLaVA, pandas, matplotlib</span></div>
   <ul>
-    <li>연구보조원 때 다룬 감정 분석을 공개 모델로 혼자 다시 만들어 봄: Reddit JSON API 수집 → 사전학습 RoBERTa 배치 추론 → 집계·시각화, 이커머스·물류·공급망 7개 커뮤니티 게시물 563건 분석, 커뮤니티별 평균 감성 점수 비교(r/supplychain +0.20 vs r/ecommerce −0.37)</li>
-    <li>LLM으로 고도화: 이미지 게시물 수집 → GoEmotions(RoBERTa, 28개 감정)로 자동 라벨링 → LLaVA 7B로 감정을 일으킨 이미지 요소 추출, 이미지 커뮤니티 8곳의 감정 분포 시각화</li>
-    <li>연구실 코드·데이터는 쓰지 않음(원본 데이터셋은 비공개)</li>
+    <li>연구보조원 때 다룬 감정 분석을 공개 모델로 다시 만들어 봄: 커뮤니티 7곳의 게시물 563건을 사전학습 RoBERTa로 분석하고, 이미지 게시물에서는 LLaVA 7B로 감정을 일으킨 요소를 추출. 연구실 코드·데이터는 쓰지 않음</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><span>미국 중고차 감가 분석 — Penn State STAT 380 개인 과제</span><span>2025 봄 (보강 2026.12)</span></div>
   <ul>
-    <li>(2025 봄) 미국 중고차 매물 5.6만 건을 R로 정리해 나이·주행거리 회귀, 모델별 감가율, 가격이 다시 오르는 시점을 분석</li>
-    <li>(2026.12, Claude Code와 함께) 시험 데이터 1.1만 건으로 모델을 비교해 오차 중앙값을 과제의 선형식 35%에서 9.7%로 낮춤. 랜덤포레스트(9.9%)와 비슷해 모델별 감가율을 읽을 수 있는 혼합효과 모델을 선택. 과제의 결론("평균 10.8년부터 상승")은 값이 내려가기만 하는 모의 시장에서도 10.7년이 나와 철회</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="row"><span>스타벅스 매장 주차 검색 서비스 · 개인</span><span>2026.04 (개선 2026.10~11)</span></div>
-  <div class="sub"><span><a href="https://github.com/nopgae/starbucks-parking-finder" style="color:inherit;text-decoration:none">github.com/nopgae/starbucks-parking-finder</a></span><span>TypeScript, Playwright, Python, GitHub Actions</span></div>
-  <ul>
-    <li>매장 찾기 페이지가 호출하는 데이터 요청을 Playwright로 분석하고, 그 요청을 직접 호출해 매장마다 들어가 확인해야 했던 주차 안내를 전국 2,212개 매장에서 일괄 수집 (안내 보유 2,199곳)</li>
-    <li>자유 문장 안내를 무료·구매 시 무료·유료·불가로 나누는 규칙 파서: 표본 50개(AI 라벨) 기준 정확도 82%→92%, 테스트 24개·CI</li>
-    <li>AI 어시스턴트가 매장별 주차 안내 원문을 근거로 답하도록 지역별 데이터와 검색 스크립트를 스킬로 묶어 제공. 검색 스크립트는 공식 Python SDK로 find_parking 도구로 감싼 MCP 서버로도 만들어 Claude Code에 연결</li>
+    <li>미국 중고차 매물 5.6만 건을 R로 분석한 과제. 2026.12에 Claude Code와 함께 모델을 다시 비교해 오차 중앙값을 35%에서 9.7%로 낮추고, "평균 10.8년부터 값이 오른다"는 원래 결론은 값이 내려가기만 하는 모의 시장에서도 비슷하게 나와 철회</li>
   </ul>
 </div>
 
